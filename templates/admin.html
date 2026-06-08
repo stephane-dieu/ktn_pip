@@ -1,0 +1,38 @@
+
+{% include "navbar.html" %}
+
+<h2>Admin Dashboard</h2>
+
+{% for opp in opportunities %}
+
+    <div>
+
+        <h3>{{ opp[1] }}</h3>
+
+        <p>
+            Posted by:
+            {{ opp[9] }}
+        </p>
+
+        <p>
+            {{ opp[5] }}
+        </p>
+
+    </div>
+
+    <a href="/approve_opportunity/{{ opp[0] }}">
+    <button>Approve</button>
+    </a>
+
+    <a href="/reject_opportunity/{{ opp[0] }}">
+    <button>Reject</button>
+    </a>
+
+    <p>
+    <strong>Status:</strong>
+    {{ opp[8] }}
+    </p>
+
+
+
+{% endfor %}

@@ -1,0 +1,40 @@
+<nav class="navbar">
+
+    <div class="logo">
+        <h2>KTN</h2>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/"> Home </a>
+
+        <a href="/opportunities"> Opportunities </a>
+        <a href="/my_opportunities"> My Opportunities </a>
+        <a href="/dashboard"> Dashboard </a>
+
+        {% if "user_id" in session %}
+
+            <a href="/logout"> Logout </a>
+            <a href="/profile"> Profile </a>
+            <a href="/community"> Community </a>
+            <a href="/projects"> Projects </a>
+            <a href="/project_requests"> Requests </a>
+            <a href="/inbox">Inbox</a>
+
+        {% else %}
+
+            <a href="/login"> Login </a>
+
+        {% endif %}
+
+        {% if session.get("role") == "admin" %}
+
+            <a href="/admin">
+                Admin
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>

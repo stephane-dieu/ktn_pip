@@ -1,0 +1,40 @@
+{% include "navbar.html" %}
+
+<h2>Project Join Requests</h2>
+
+{% for req in requests %}
+
+<div class="community-card">
+
+    <h3>{{ req[8] }}</h3>
+
+    <p>
+        <strong>Applicant:</strong>
+        {{ req[7] }}
+    </p>
+
+    <p>
+        <strong>Message:</strong>
+        {{ req[3] }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ req[4] }}
+    </p>
+
+</div>
+
+<a href="/accept_request/{{ req[0] }}">
+    <button>
+        Accept
+    </button>
+</a>
+
+<a href="/reject_request/{{ req[0] }}">
+    <button>
+        Reject
+    </button>
+</a>
+
+{% endfor %}

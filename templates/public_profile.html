@@ -1,0 +1,37 @@
+{% include "navbar.html" %}
+
+<div class="profile-card">
+
+    <h2>{{ user[1] }}</h2>
+
+    <p>
+        <strong>Role:</strong>
+        {{ user[2] }}
+    </p>
+
+    <p>
+        <strong>Bio:</strong>
+        {{ user[3] }}
+    </p>
+
+    <p>
+        <strong>Skills:</strong>
+        {{ user[4] }}
+    </p>
+
+    <p>
+        <strong>GitHub:</strong>
+
+        <a href="{{ user[5] }}">
+            {{ user[5] }}
+        </a>
+    </p>
+
+</div>
+
+
+<a href="/send_message/{{ user[0] }}">
+    <button>
+        Message User
+    </button>
+</a>

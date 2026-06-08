@@ -1,0 +1,30 @@
+{% include "navbar.html" %}
+
+<h2>Edit Profile</h2>
+
+<form method="POST">
+
+    <textarea
+        name="bio"
+        placeholder="Your bio"
+    >{{ user[5] }}</textarea>
+
+    <input
+        type="text"
+        name="skills"
+        value="{{ user[6] }}"
+        placeholder="Skills"
+    >
+
+    <input
+        type="text"
+        name="github"
+        value="{{ user[7] }}"
+        placeholder="GitHub link"
+    >
+
+    <button type="submit">
+        Save Profile
+    </button>
+
+</form>

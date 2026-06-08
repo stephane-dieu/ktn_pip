@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - KTN</title>
+</head>
+<body>
+
+    {% include "navbar.html" %}
+
+    <h2>Welcome {{ name }}</h2>
+    <p>You are logged in!</p>
+    <a href="/logout">
+        <button>Logout</button>
+    </a>
+
+    {% if session["user_role"] == "admin" %}
+
+    <a href="/admin">
+        <button>
+            Admin Panel
+        </button>
+    </a>
+
+{% endif %}
+    
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% include "navbar.html" %}
+
+<h2 style="text-align:center;">
+    KTN Tech Community
+</h2>
+
+<div class="community-container">
+
+{% for user in users %}
+
+    <div class="community-card">
+
+        <h3>{{ user[1] }}</h3>
+
+        <p>
+            <strong>Role:</strong>
+            {{ user[2] }}
+        </p>
+
+        <p>
+            <strong>Bio:</strong>
+            {{ user[3] }}
+        </p>
+
+        <p>
+            <strong>Skills:</strong>
+            {{ user[4] }}
+        </p>
+
+        <a href="{{ user[5] }}">
+            GitHub Profile
+        </a>
+
+        <br><br>
+
+        <a href="/user/{{ user[0] }}">
+            <button>
+                View Profile
+            </button>
+        </a>
+
+    </div>
+
+{% endfor %}
+
+</div>

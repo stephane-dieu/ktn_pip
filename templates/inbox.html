@@ -1,0 +1,33 @@
+
+{% include "navbar.html" %}
+
+<h2>Inbox</h2>
+
+{% for msg in messages %}
+
+<div class="community-card">
+
+    <p>
+        <strong>From:</strong>
+        {{ msg[5] }}
+    </p>
+
+    <p>
+        {{ msg[3] }}
+    </p>
+
+    <p>
+        <small>
+            {{ msg[4] }}
+        </small>
+    </p>
+
+</div>
+
+<a href="/conversation/{{ msg[1] }}">
+    <button>
+        Open Conversation
+    </button>
+</a>
+
+{% endfor %}

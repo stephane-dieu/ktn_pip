@@ -1,0 +1,44 @@
+{% include "navbar.html" %}
+
+<h2 style="text-align:center;">
+    KTN Tech Projects
+</h2>
+
+<a href="/join_project/{{ project[0] }}">
+    <button>
+        Request to Join
+    </button>
+</a>
+
+<div class="community-container">
+
+{% for project in projects %}
+
+    <div class="community-card">
+
+        <h3>{{ project[1] }}</h3>
+
+        <p>
+            <strong>Description:</strong>
+            {{ project[2] }}
+        </p>
+
+        <p>
+            <strong>Skills Needed:</strong>
+            {{ project[3] }}
+        </p>
+
+        <p>
+            <strong>Created By:</strong>
+            {{ project[7] }}
+        </p>
+
+        <a href="{{ project[4] }}">
+            GitHub Repository
+        </a>
+
+    </div>
+
+{% endfor %}
+
+</div>

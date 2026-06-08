@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Opportunities - KTN</title>
+</head>
+<body>
+
+    {% include "navbar.html" %}
+     <h2 style="text-align: center;">KTN Available Opportunities</h2>
+
+    <div class="top-bar">
+
+        <h2>KTN Opportunities</h2>
+
+        <div class="nav-buttons">
+
+            <a href="/add_opportunity">
+                <button>Add Opportunity</button>
+            </a>
+
+            <a href="/my_opportunities">
+                <button>My Opportunities</button>
+            </a>
+
+            <a href="/dashboard">
+                <button>Dashboard</button>
+            </a>
+
+        </div>
+
+    </div>
+    
+    <div class="opportunity-container">
+
+        {% for opp in opportunities %}
+
+            <div style="text-align:center; margin: 20px;">
+                <a href="/add_opportunity"><button>Add Opportunity</button></a>
+            </div>
+
+            <form method="GET" action="/opportunities" style="text-align:center; margin:20px;">
+                <input type="text" name="search" placeholder="Search opportunities...">
+                    <button type="submit">Search</button>
+                
+                <select name="category">
+                    <option value="">All Categories</option>
+                    <option value="Scholarship">Scholarship</option>
+                    <option value="Fellowship">Fellowship</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Bootcamp">Bootcamp</option>
+                    <option value="Training">Training</option>
+                </select>    
+
+            </form>
+
+            <div class="opportunity-card">
+                <h3>{{ opp[1] }}</h3>
+
+                <p><strong>Organization:</strong> {{ opp[2] }}</p>
+                <p><strong>Deadline:</strong> {{ opp[3] }}</p>
+                <p><strong>Category:</strong> {{ opp[4] }}</p>
+                <p><strong>Posted by:</strong> {{ opp[9] }}</p>
+
+                <p>{{ opp[5] }}</p>
+
+                <a href="{{ opp[6] }}" target="_blank"><button>apply</button></a>
+            </div>
+        {% endfor %}
+
+   </div>
+</body>
+</html>

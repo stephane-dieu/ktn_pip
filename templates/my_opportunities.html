@@ -1,0 +1,14 @@
+
+{% include "navbar.html" %}
+
+<h2>My Opportunities</h2>
+
+{% for opp in opportunities %}
+    <div>
+        <h3>{{ opp[1] }}</h3>
+        <p>{{ opp[2] }}</p>
+    </div>
+{% endfor %}
+
+<a href="/delete_opportunity/{{ opp[0] }}"><button>Delete</button></a>
+<a href="/edit_opportunity/{{ opp[0] }}"><button>Edit</button></a>

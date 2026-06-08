@@ -1,0 +1,20 @@
+
+<h2>Edit Opportunity</h2>
+
+<form method="POST">
+
+    <input type="text" name="title" value="{{ opp[1] }}" required>
+
+    <input type="text" name="organization" value="{{ opp[2] }}" required>
+
+    <input type="text" name="deadline" value="{{ opp[3] }}" required>
+
+    <input type="text" name="category" value="{{ opp[4] }}" required>
+
+    <textarea name="description">{{ opp[5] }}</textarea>
+
+    <input type="text" name="link" value="{{ opp[6] }}">
+
+    <button type="submit">Update</button>
+
+</form>
